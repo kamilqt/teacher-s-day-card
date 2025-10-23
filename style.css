@@ -1,0 +1,348 @@
+:root {
+  --primary: #ffffff;
+  --bg-color: #ffc0e0;
+  --bg-envelope-color: #ffe4f0;
+  --envelope-tab: #cd4e52;
+  --envelope-cover: #b11414;
+  --shadow-color: rgba(255, 105, 180, 0.3);
+  --heart-color: #ff69b4;
+  --text-color: #8b4789;
+  --accent-color: #ffd700;
+  --cute-pink: #ffb3d9;
+  --soft-pink: #ffe4f0;
+  --hot-pink: #ff69b4;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #ffc0e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.container {
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  perspective: 1000px;
+}
+
+.container > .envelope-wrapper {
+  background: var(--bg-envelope-color);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+  transition: transform 0.3s ease;
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.container > .envelope-wrapper:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+}
+.envelope-wrapper > .envelope {
+  position: relative;
+  width: 350px;
+  height: 250px;
+  cursor: pointer;
+}
+
+.envelope-wrapper > .envelope::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  border-top: 130px solid var(--envelope-tab);
+  border-right: 175px solid transparent;
+  border-left: 175px solid transparent;
+  transform-origin: top;
+  transition: all 0.5s ease-in-out 0.7s;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.envelope-wrapper > .envelope::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  width: 0px;
+  height: 0px;
+  border-top: 130px solid transparent;
+  border-right: 175px solid var(--envelope-cover);
+  border-bottom: 120px solid var(--envelope-cover);
+  border-left: 175px solid var(--envelope-cover);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+}
+
+.envelope > .letter {
+  position: absolute;
+  right: 20%;
+  bottom: 0;
+  width: 54%;
+  height: 80%;
+  background: var(--primary);
+  text-align: center;
+  transition: all 1s ease-in-out;
+  box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+  padding: 20px 15px;
+  border-radius: 2px;
+  overflow-y: auto;
+  cursor: move;
+  user-select: none;
+  z-index: 1;
+}
+
+.envelope > .letter * {
+  user-select: none;
+}
+
+/* Draggable letter styles */
+.letter.dragging {
+  cursor: grabbing !important;
+  z-index: 1000;
+  position: fixed !important;
+  transition: none !important;
+  user-select: none;
+}
+
+.letter.dragging * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+.flap .letter {
+  cursor: grab;
+}
+
+.flap .letter * {
+  cursor: grab;
+}
+
+.envelope > .letter > .text {
+  font-family: "Caveat", cursive;
+  font-style: normal;
+  color: var(--text-color);
+  text-align: justify;
+  font-size: 13px;
+  padding-right: 2px;
+  line-height: 1.8;
+  animation: fadeInText 1.5s ease-in-out 2s both;
+}
+
+@keyframes fadeInText {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.text strong {
+  font-size: 16px;
+  color: #ff69b4;
+  display: block;
+  margin-bottom: 12px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.sincerely {
+  text-align: right;
+  margin-top: 15px;
+  font-style: italic;
+  color: #ff69b4;
+  font-weight: 600;
+}
+
+.heart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 15px;
+  height: 15px;
+  background: var(--heart-color);
+  z-index: 4;
+  transform: translate(-50%, -20%) rotate(45deg);
+  transition: transform 0.5s ease-in-out 1s;
+  box-shadow: 0 2px 8px rgba(255, 105, 180, 0.6);
+  cursor: pointer;
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: translate(-50%, -20%) rotate(45deg) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -20%) rotate(45deg) scale(1.1);
+  }
+}
+
+.heart:hover {
+  filter: brightness(1.2);
+  box-shadow: 0 4px 12px rgba(255, 105, 180, 0.8);
+}
+
+.heart:before,
+.heart:after {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background-color: var(--heart-color);
+  border-radius: 50%;
+}
+
+.heart:before {
+  top: -7.5px;
+}
+
+.heart:after {
+  right: 7.5px;
+}
+
+.flap > .envelope:before {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.flap > .envelope > .letter {
+  bottom: 100px;
+  transform: scale(1.5);
+  transition-delay: 1s;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  z-index: 5;
+}
+
+.flap > .heart {
+  transform: translate(-50%, -20%) rotate(90deg);
+  transition-delay: 0.4s;
+  animation: none;
+}
+
+/* Sparkle effect */
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--accent-color);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: sparkleAnimation 1s ease-out forwards;
+}
+
+@keyframes sparkleAnimation {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--sparkle-x), var(--sparkle-y)) scale(0);
+  }
+}
+
+/* Tooltip */
+.tooltip {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 10;
+}
+
+.envelope-wrapper:not(.flap):hover .tooltip {
+  opacity: 1;
+  animation: bounce 0.5s ease-in-out;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+/* Scrollbar styling for letter */
+.envelope > .letter::-webkit-scrollbar {
+  width: 6px;
+}
+
+.envelope > .letter::-webkit-scrollbar-track {
+  background: #ffe4f0;
+  border-radius: 10px;
+}
+
+.envelope > .letter::-webkit-scrollbar-thumb {
+  background: #ff69b4;
+  border-radius: 10px;
+}
+
+.envelope > .letter::-webkit-scrollbar-thumb:hover {
+  background: #ff1493;
+}
+
+/* Drag instruction */
+.drag-hint {
+  position: absolute;
+  bottom: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  color: #ff69b4;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-style: italic;
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.flap .drag-hint {
+  opacity: 1;
+  animation: bounce 2s ease-in-out infinite;
+}
